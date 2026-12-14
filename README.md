@@ -453,3 +453,4 @@ For custom setups, create a `CabinetConfig.xml` file in your DOF config director
   <AutoConfigEnabled>false</AutoConfigEnabled> 
 </Cabinet>
 ```
+Built with DirectStrip FTDI changes
