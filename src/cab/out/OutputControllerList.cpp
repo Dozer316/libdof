@@ -23,6 +23,8 @@
 
 #ifdef __LIBFTDI__
 #include "ftdichip/FT245RBitbangController.h"
+#include "adressableledstrip/DirectStripController.h"
+#include "adressableledstrip/WS2811StripController.h"
 #endif
 
 #ifdef __LIBSERIALPORT__
@@ -164,6 +166,10 @@ IOutputController* OutputControllerList::CreateController(const std::string& typ
 #ifdef __LIBFTDI__
    else if (typeName == "FT245RBitbangController")
       return new FT245RBitbangController();
+   else if (typeName == "DirectStripController")
+      return new DirectStripController();
+   else if (typeName == "WS2811StripController")
+      return new WS2811StripController();
 #endif
 #ifdef __LIBSERIALPORT__
    else if (typeName == "TeensyStripController")
