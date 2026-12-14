@@ -1,13 +1,14 @@
 #pragma once
 
 #include "DOF/DOF.h"
-#include "../ftdichip/FTDI.h"
 #include <vector>
 #include <string>
 #include <mutex>
 
 namespace DOF
 {
+
+class DirectStripTransport;
 
 class DirectStripControllerApi
 {
@@ -39,7 +40,7 @@ private:
    int m_errorCorrectionCnt;
    std::recursive_mutex m_ft245rLocker;
 
-   FTDI* m_ft245r;
+   DirectStripTransport* m_ft245r;
 
    void FT245RCharReceived();
 };
