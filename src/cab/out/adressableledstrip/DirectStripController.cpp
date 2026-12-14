@@ -260,7 +260,15 @@ bool DirectStripController::FromXml(const tinyxml2::XMLElement* element)
 
    const char* name = element->Attribute("Name");
    if (name)
+   {
       SetName(name);
+   }
+   else
+   {
+      const tinyxml2::XMLElement* nameElement = element->FirstChildElement("Name");
+      if (nameElement && nameElement->GetText())
+         SetName(nameElement->GetText());
+   }
 
    const tinyxml2::XMLElement* controllerNumberElement = element->FirstChildElement("ControllerNumber");
    if (controllerNumberElement && controllerNumberElement->GetText())
