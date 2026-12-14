@@ -1,6 +1,7 @@
 #pragma once
 
 #include "DOF/DOF.h"
+#include "../ftdichip/FTDI.h"
 #include <vector>
 #include <string>
 #include <mutex>
@@ -36,9 +37,11 @@ private:
 
    int m_controllerNumber;
    int m_errorCorrectionCnt;
-   std::mutex m_ftdiLocker;
+   std::recursive_mutex m_ft245rLocker;
 
-   void* m_ft245r;
+   FTDI* m_ft245r;
+
+   void FT245RCharReceived();
 };
 
 }
